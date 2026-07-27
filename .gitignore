@@ -1,0 +1,43 @@
+# Sensitive or large sequencing data
+data/
+private/
+references/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf
+*.vcf.gz
+*.bcf
+*.beagle.gz
+*.saf.gz
+*.sfs
+*.geno.gz
+*.mafs.gz
+
+# Workflow outputs
+results/
+logs/
+benchmarks/
+.snakemake/
+
+# Local configuration and secrets
+config/config.yaml
+config/samples.tsv
+*.env
+*.pem
+*.key
+secrets.*
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*~
+

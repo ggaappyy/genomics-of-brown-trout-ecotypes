@@ -1,0 +1,4 @@
+sample_id	read1	read2	population	ecotype	batch
+EXAMPLE_001	/restricted/path/EXAMPLE_001_R1.fastq.gz	/restricted/path/EXAMPLE_001_R2.fastq.gz	POP_A	lake	batch_1
+EXAMPLE_002	/restricted/path/EXAMPLE_002_R1.fastq.gz	/restricted/path/EXAMPLE_002_R2.fastq.gz	POP_B	stream	batch_1
+

@@ -1,0 +1,28 @@
+# Copy to config/config.yaml and replace placeholders locally.
+samples: "config/samples.tsv"
+
+reference:
+  # Salmo trutta fSalTru1.2, GenBank accession GCA_901001165.2.
+  # Keep the FASTA outside this repository.
+  fasta: "/restricted/path/to/fSalTru1.2.fa"
+
+output_dir: "results"
+log_dir: "logs"
+
+read_qc:
+  trimming: false
+  adapters: "/path/to/TruSeq3-PE.fa"
+
+alignment:
+  threads: 8
+  minimum_mapq: 1
+
+angsd:
+  min_base_quality: 20
+  min_mapping_quality: 20
+  min_individual_depth: 1
+  min_individual_proportion: 0.70
+  min_maf: 0.01
+  snp_pvalue: 1.0e-6
+  genotype_likelihood_model: 1
+

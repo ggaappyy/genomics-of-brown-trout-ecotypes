@@ -1,0 +1,10 @@
+name: trout-workflow
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python
+  - pandas
+  - snakemake-minimal
+
