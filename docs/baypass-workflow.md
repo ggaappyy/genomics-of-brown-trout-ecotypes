@@ -44,7 +44,7 @@ ANGSD was run separately for each population on exactly the same indexed SNP pan
 -minMapQ 20
 ```
 
-`-doMajorMinor 3` retained the allele coding supplied by the shared sites panel. Reads were evaluated against the *Salmo trutta* fSalTru1.1 reference assembly. Private BAM lists, paths, and population-level output files are not distributed.
+`-doMajorMinor 3` retained the allele coding supplied by the shared sites panel. Reads were evaluated against the *Salmo trutta* fSalTru1.2 reference assembly (`GCA_901001165.2`). Private BAM lists, paths, and population-level output files are not distributed.
 
 ## 3. BayPass input construction
 
@@ -54,14 +54,14 @@ The recorded analysis reconstructed alternative-allele counts as `round(knownEM 
 
 ## 4. C2 model
 
-The final retained real-data run used BayPass 3.1, output prefix `c2_8pops_run2`, and random seed 2. The private work diary records the following model inputs:
+BayPass was run three times with independent random seeds to assess robustness. The retained plotting files use the second run (`c2_8pops_run2`), but this is one member of the three-run analysis rather than the complete robustness procedure.
 
 ```text
 BayPass genotype file: baypass_8pops.geno
 contrast file:         ecotype_8pops.contrast
-output prefix:         c2_8pops_run2
+output prefixes:       c2_8pops_run1, c2_8pops_run2, c2_8pops_run3
 threads:               30
-seed:                  2
+seeds:                 1, 2, 3
 ```
 
 BayPass command-line option names can differ between packaged builds. The executable's help output should be checked before reproducing the run; the analytical inputs and their order above are invariant.
@@ -79,17 +79,17 @@ The final POD simulation used:
 
 The upstream `baypass_utils.R` is not copied here. Obtain it with the matching BayPass release, then run [`simulate_baypass_pod.R`](../scripts/simulate_baypass_pod.R). The simulated genotype matrix must be analysed with the same ecotype contrast as the real data.
 
-[`baypass_pod_thresholds.R`](../scripts/baypass_pod_thresholds.R) derives empirical C2 quantiles from the resulting POD summary. The observed final thresholds were:
+[`baypass_pod_thresholds.R`](../scripts/baypass_pod_thresholds.R) derives the empirical C2 quantiles used in the dissertation from the resulting POD summary:
 
-| POD quantile | C2 threshold |
-|---:|---:|
-| 0.99 | 5.828522 |
-| 0.999 | 9.547210 |
+| POD quantile | Interpretation |
+|---:|---|
+| 0.999 | 99.9% empirical threshold |
+| 0.9999 | 99.99% empirical threshold |
 
-These values are reported for provenance. Reproduction should recalculate them from its own POD output rather than hard-code them.
+Reproduction must recalculate the numerical thresholds from its POD output rather than hard-code exploratory values.
 
 ## 6. Candidate regions and figures
 
-Real-data C2 values were compared with the empirical POD distribution. Outlier SNPs were mapped back to genomic coordinates and nearby hits were clustered into candidate regions for Manhattan plots, regional gene annotation, and comparison with nucleotide diversity, Tajima's D, FST, PCAngsd, and local-PCA evidence.
+Real-data C2 values were compared with the empirical POD distribution. SNPs exceeding the 99.99% threshold were clustered when separated by less than 100 kb. Regions containing at least 15 such SNPs were retained, yielding 49 candidate regions. The eight regions with more than 50 strongly supported SNPs were selected for detailed plots and gene annotation.
 
-The original plotting scripts are being parameterized before release. Manual filtering of candidate-region tables will be replaced by explicit command-line parameters.
+The candidate-region filter and the selection of the eight strongest regions are implemented in the version-controlled plotting scripts.

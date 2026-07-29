@@ -26,7 +26,7 @@ data:
   # see the `contig-group-size` option below to help increase computational speed.
   # If the file that this path points to does not already exist, we will download it,
   # using the below download instructions. This is meant to enhance reproducibility.
-  reference-genome: "/path/to/reference/Salmo_trutta.fSalTru1.1.fa"
+  reference-genome: "/path/to/reference/Salmo_trutta.fSalTru1.2.fa"
 
   # Optional. Path to any database of known variants (in vcf or vcf.gz format),
   # ideally as it is provided by the GATK bundle.
@@ -149,7 +149,7 @@ settings:
   # use 'params: samtools: view' below to set the actual filtering parameters being used.
   # This step is for example useful when working with ancient DNA or pool sequencing data,
   # where such filtering is common.
-  filter-mapped-reads: false
+  filter-mapped-reads: true
 
   # Furthermore, after mapping, and potentially after filtering if activated above, but again
   # before subsequent steps (deduplication, variant calling etc), clip overlapping reads,
@@ -175,7 +175,7 @@ settings:
   # other read is of higher quality), which will cause picard MarkDuplicates to fail;
   # if duplicate removal is however still necessary, you can silence this with the additional
   # setting `VALIDATION_STRINGENCY=SILENT` for picard MarkDuplicates, in its settings below.
-  clip-read-overlaps: true
+  clip-read-overlaps: false
 
   # After the above steps (mapping, and potentially filtering and/or clipping),
   # select whether to mark and remove duplicates after mapping,
@@ -634,7 +634,7 @@ params:
 
     # Extra parameters for MarkDuplicates.
     # See https://gatk.broadinstitute.org/hc/en-us/articles/360057439771-MarkDuplicates-Picard
-    MarkDuplicates: "--REMOVE_DUPLICATES true --VALIDATION_STRINGENCY SILENT"
+    MarkDuplicates: "--REMOVE_DUPLICATES false --VALIDATION_STRINGENCY SILENT"
 
     # Run several Picard QC tools, as needed, using Picard CollectMultipleMetrics.
     # See https://gatk.broadinstitute.org/hc/en-us/articles/360042478112-CollectMultipleMetrics-Picard

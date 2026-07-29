@@ -61,12 +61,8 @@ map <- map[, .(chr = as.character(V1), pos = as.integer(V2))]
 map[, MRK := .I]
 
 # --------------------------------------------------
-# thresholds from your POD
+# thresholds from the POD used for the dissertation
 # --------------------------------------------------
-thr_999  <- 5.828522
-thr_9999 <- 9.54721
-
-# If you want them computed directly from POD every time, uncomment:
 thr_999  <- quantile(pod.c2$C2, probs = 0.999,  na.rm = TRUE)
 thr_9999 <- quantile(pod.c2$C2, probs = 0.9999, na.rm = TRUE)
 

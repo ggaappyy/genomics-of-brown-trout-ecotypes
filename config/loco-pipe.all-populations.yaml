@@ -65,7 +65,7 @@ global:
   # to be approximately at chromosome level. In other words, we advice against a highly fragmented reference genome
   # (e.g. L80 > 100). Due to the fact that many downstream analyses are performed at chromosome/scaffold/contig level,
   # having a highly-fragmented reference genome will create too many parallel jobs and might put cluster in high stress.
-  reference: "/path/to/reference/Salmo_trutta.fSalTru1.1.fa"
+  reference: "/path/to/reference/Salmo_trutta.fSalTru1.2.fa"
 
   # Full path of the folder in which R scripts required for the pipeline are saved (i.e. you will need to change the 
   # "/path/to/" part to the path where loco-pipe is downloaded on your computer.)
@@ -195,7 +195,7 @@ subset_snp_list_global:
   # The larger "n" is, the fewer SNPs are retained in the subsetted list.
   # Note that since toyfish is already heavily subsetted, we are using a small number here.
   # You will likely need to enter a much larger number when using a real dataset.
-  n: 500000
+  n: 100
 
 # -----------------------------------------------------------------------------------------------------------------------
 # The following parameters are similar to the ones above, but are used to thin the SNP list and 
@@ -208,7 +208,7 @@ subset_snp_list_local:
   # The larger "n" is, the fewer SNPs are retained in the subsetted list.
   # Note that since toyfish is already heavily subsetted, we are using a small number here.
   # You will likely need to enter a much larger number when using a real dataset.
-  n: 100000
+  n: 100
 
 # -----------------------------------------------------------------------------------------------------------------------
 # The following parameters are needed by the "run_pcangsd_global" rule in the "run_pcangsd.smk" file 
@@ -417,13 +417,13 @@ get_theta:
 lostruct:
 
   # Number of SNPs in each window.
-  snp_window_size: 1000
+  snp_window_size: 100
   
   # Minimum minor allele frequency filter when running the PCA.
   minmaf: 0.01
   
   # Number of top PCs to retain for each window.
-  pc: 2
+  pc: 3
   
   # Number of top MDS axes to retain.
   k: 6

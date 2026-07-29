@@ -19,6 +19,10 @@ dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 # for them to belong to the same cluster
 cluster_gap <- 100000
 
+# Minimum number of SNPs above the 99.99% POD threshold required for a
+# dissertation candidate region.
+min_region_snps <- 15L
+
 # =========================================================
 # HELPER: cluster nearby SNPs
 # =========================================================
@@ -148,6 +152,7 @@ summarize_clusters <- function(dt) {
 
 clusters_999  <- summarize_clusters(hits_999)
 clusters_9999 <- summarize_clusters(hits_9999)
+strong_clusters_9999 <- clusters_9999[n_snps >= min_region_snps]
 
 # =========================================================
 # ADD BIOMART REGION FORMAT
@@ -186,6 +191,12 @@ fwrite(
   sep = "\t"
 )
 
+fwrite(
+  strong_clusters_9999,
+  file.path(outdir, "baypass_clusters_9999_min15snps.tsv"),
+  sep = "\t"
+)
+
 # Biomart-only lists
 fwrite(
   clusters_999[, .(biomart_region)],
@@ -214,6 +225,8 @@ cat("  clusters :", nrow(clusters_999), "\n\n")
 cat("99.99% hits:\n")
 cat("  SNPs     :", nrow(hits_9999), "\n")
 cat("  clusters :", nrow(clusters_9999), "\n\n")
+cat("Candidate regions with at least", min_region_snps, "SNPs:",
+    nrow(strong_clusters_9999), "\n\n")
 
 cat("Files written to:\n")
 cat("  ", file.path(outdir, "baypass_hits_999_clustered.tsv"), "\n")

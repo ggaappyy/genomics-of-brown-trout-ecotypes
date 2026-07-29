@@ -1,9 +1,10 @@
 library(VennDiagram)
 library(grid)
 
-n_baypass <- 4009
-n_pcangsd <- 1249
-n_overlap <- 212
+# Final values reported in the dissertation.
+n_baypass <- 34150
+n_pcangsd <- 1836
+n_overlap <- 28
 
 png("venn_loci.png", width=2000, height=2000, res=300)
 

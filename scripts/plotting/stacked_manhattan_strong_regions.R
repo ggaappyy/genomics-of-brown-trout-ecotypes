@@ -110,7 +110,7 @@ make_manhattan_row <- function(dt, strong_regions, thr_999, thr_9999,
 real_file   <- "c2_8pops_run2_summary_contrast.out"
 pod_file    <- "c2_8pops_POD_summary_contrast.out"
 map_file    <- "baypass_8pops.map"
-strong_file <- "viz/clusters/baypass_hits_9999_clustered_strong_n15.tsv"
+strong_file <- "viz/clusters/baypass_clusters_9999_min15snps.tsv"
 
 outdir <- "viz/plots"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
@@ -196,7 +196,7 @@ bot_reg <- strong_regions[chr_num >= 21 & chr_num <= 40]
 # --------------------------------------------------
 main_title <- "Manhattan diagram BAYPASS analize (8 populacij)"
 main_subtitle <- paste0(
-  "Kandidatne regije so označene modro (POD 99,99 %; n_snps ≥ 5). ",
+  "Kandidatne regije so označene modro (POD 99,99 %; n_snps ≥ 15). ",
   "Prag POD: 99,9 % = ", format(round(thr_999, 3), decimal.mark = ","),
   "; 99,99 % = ", format(round(thr_9999, 3), decimal.mark = ",")
 )

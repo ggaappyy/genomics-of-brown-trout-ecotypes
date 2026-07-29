@@ -65,7 +65,7 @@ global:
   # to be approximately at chromosome level. In other words, we advice against a highly fragmented reference genome
   # (e.g. L80 > 100). Due to the fact that many downstream analyses are performed at chromosome/scaffold/contig level,
   # having a highly-fragmented reference genome will create too many parallel jobs and might put cluster in high stress.
-  reference: "/path/to/reference/Salmo_trutta.fSalTru1.1.fa"
+  reference: "/path/to/reference/Salmo_trutta.fSalTru1.2.fa"
 
   # Full path of the folder in which R scripts required for the pipeline are saved (i.e. you will need to change the 
   # "/path/to/" part to the path where loco-pipe is downloaded on your computer.)
@@ -253,7 +253,7 @@ run_ohana_global:
   min_k: 2
   
   # The maximum number of K (i.e. the number of ancestral/source population components assumed in the sample).
-  max_k: 4
+  max_k: 8
   
   # The name of a column in the sample table which you want to facet the admixture plot by.
   # If you do not have a grouping color, use the name of the fake column that you create.
@@ -269,7 +269,7 @@ run_ohana_local:
   min_k: 2
   
   # The maximum number of K (i.e. the number of ancestral/source population components assumed in the sample).
-  max_k: 4
+  max_k: 8
   
   # The name of a column in the sample table which you want to facet the admixture plot by.
   group_by: "ecotype"

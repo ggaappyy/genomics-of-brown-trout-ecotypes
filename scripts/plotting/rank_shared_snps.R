@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
 })
 
 # input files
-pcangsd_file <- "/data1/home/gasperr/Intersect_BayPass_PCAngsd/All_SNPs/common.fisher.top1pct.tsv"
+pcangsd_file <- "/data1/home/gasperr/Intersect_BayPass_PCAngsd/All_SNPs/common.fisher.top0p1pct.tsv"
 baypass_file <- "/data1/home/gasperr/Intersect_BayPass_PCAngsd/All_SNPs/c2_8pops_POD_hits_999.tsv"
 
 # read
@@ -26,7 +26,7 @@ dt[, combined_score := fisher_score + baypass_score]
 setorder(dt, -combined_score)
 
 # save
-outfile <- "/data1/home/gasperr/Intersect_BayPass_PCAngsd/All_SNPs/shared_ranked_snps_1pct_999.tsv"
+outfile <- "/data1/home/gasperr/Intersect_BayPass_PCAngsd/All_SNPs/shared_ranked_snps_0p1pct_999.tsv"
 fwrite(dt, outfile, sep="\t")
 
 cat("Shared SNPs:", nrow(dt), "\n")

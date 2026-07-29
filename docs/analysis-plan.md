@@ -17,9 +17,9 @@ This document maps the doctoral research methodology to reproducible workflow mo
 
 ## 3. Alignment and BAM processing
 
-- Align paired-end reads to the *Salmo trutta* fSalTru1.1 reference assembly with BWA.
+- Align paired-end reads to the *Salmo trutta* fSalTru1.2 reference assembly (`GCA_901001165.2`) with BWA.
 - Coordinate-sort alignments and convert to BAM.
-- Mark PCR duplicates with Picard and re-index with SAMtools.
+- Mark PCR duplicates with Picard, retain the marked alignments, and re-index with SAMtools.
 - Retain alignments with MAPQ >= 1 in the archival processed BAM used as input for lcWGS analyses.
 - Assess mapping quality and coverage with Qualimap and MultiQC.
 
@@ -46,16 +46,16 @@ Record the software version, complete command, sample set, and derived depth thr
 Planned modules:
 
 1. Genotype-likelihood and allele-frequency outputs: BEAGLE likelihoods, MAF, depth, allele counts, IBS, and covariance.
-2. A reduced marker set made by systematic thinning for exploratory population-structure analyses; retain the full set for differentiation and selection analyses.
+2. A reduced marker set made by retaining every 100th SNP for population-structure analyses; retain the full set for differentiation and selection analyses.
 3. Individual and population heterozygosity.
 4. PCA with PCAngsd.
-5. Ancestry-component modelling with Ohana across K = 2–8 and model comparison using BIC.
+5. Ancestry-component modelling with Ohana across K = 2–8 and model comparison using BIC; the reported pairwise BIC tables compare K = 2–4.
 6. Pairwise and windowed FST from ANGSD/realSFS.
 7. Nucleotide diversity and Tajima's D genome-wide and in non-overlapping 10-kb windows.
-8. Local PCA with lostruct using SNP-count windows, followed by MDS and outlier detection.
+8. Local PCA with lostruct using 100-SNP windows, three retained local PCs, six MDS axes, and an outlier threshold of z > 3.
 9. Complementary selection scans:
    - PCAngsd selection/LRT and SNP-weight evidence;
-   - BayPass C2 analysis of the full common SNP panel and pseudo-observed-data calibration.
+   - BayPass core/XtX and C2 analyses of the full common SNP panel, three independent seeds, and pseudo-observed-data calibration with 50,000 neutral SNPs.
 10. Intersection of supported candidate SNPs, clustering of nearby hits into candidate regions, and comparison with FST and local-structure evidence.
 11. Functional annotation and enrichment using documented reference releases and reproducible identifier mappings.
 

@@ -9,5 +9,10 @@ dependencies:
   - pcangsd
   - r-base
   - r-data.table
+  - r-dplyr
   - r-ggplot2
-
+  - r-patchwork
+  - r-readr
+  - r-venndiagram
+  - r-zoo
+  - r-geigen

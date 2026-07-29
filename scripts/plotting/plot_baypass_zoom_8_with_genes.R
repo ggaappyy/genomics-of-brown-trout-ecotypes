@@ -11,7 +11,7 @@ suppressPackageStartupMessages({
 real_file    <- "c2_8pops_run2_summary_contrast.out"
 pod_file     <- "c2_8pops_POD_summary_contrast.out"
 map_file     <- "baypass_8pops.map"
-regions_file <- "viz/clusters/baypass_hits_9999_clustered_strong_n50.tsv"
+regions_file <- "viz/clusters/baypass_clusters_9999_min15snps.tsv"
 genes_file   <- "viz/clusters/baypass_8_regions_biomart_mart_export.txt"
 
 outdir <- "viz/plots"
@@ -69,6 +69,12 @@ regions[, chr := as.character(chr)]
 regions[, chr_num := as.integer(chr_num)]
 regions[, start := as.integer(start)]
 regions[, end   := as.integer(end)]
+
+# The dissertation presents the eight candidate regions containing more than
+# 50 SNPs above the 99.99% POD threshold.
+regions <- regions[n_snps > 50]
+setorder(regions, -n_snps, -max_C2)
+regions <- head(regions, 8L)
 
 # keep order by descending n_snps, then max_C2
 setorder(regions, -n_snps, -max_C2)

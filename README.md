@@ -44,17 +44,13 @@ loco-pipe was run five times:
 | Population pair | Swiss lake vs stream populations | [`loco-pipe.population-pair.yaml`](config/loco-pipe.population-pair.yaml) |
 | Population pair | Bled lake vs stream populations | [`loco-pipe.bled-pair.yaml`](config/loco-pipe.bled-pair.yaml) |
 
-The Bohinj/Ribnica, Swedish, and Swiss pairwise runs used the same analytical settings and therefore share one published configuration. The Bled run is retained separately because its lostruct settings differed. Project directories, reference paths, and upstream script paths have been replaced by placeholders; sample tables and BAM lists remain private.
+The Bohinj/Ribnica, Swedish, and Swiss pairwise runs share one published configuration. The Bled configuration is retained separately to preserve the run-level provenance. Project directories, reference paths, and upstream script paths have been replaced by placeholders; sample tables and BAM lists remain private.
 
 ## Main configuration differences
 
-The all-sample run grouped plots by population and tested Ohana values up to `K = 8`. Pairwise runs grouped samples by ecotype and tested up to `K = 4`.
+The all-sample run grouped plots by population, whereas pairwise runs grouped samples by ecotype. OHANA was evaluated from `K = 2` to `K = 8`; pairwise BIC comparisons reported in the dissertation cover `K = 2` to `K = 4`.
 
-| Configuration | SNPs per lostruct window | Selected local PC |
-|---|---:|---:|
-| All populations | 1,000 | 2 |
-| Standard population pair | 1,000 | 2 |
-| Bled population pair | 100 | 3 |
+All population-structure input sets were thinned by retaining every 100th SNP. LOSTRUCT used windows of 100 SNPs, retained three local PCs and six MDS axes, and classified windows with `z > 3` as outliers.
 
 All other settings can be inspected directly in the version-controlled YAML files.
 
@@ -72,9 +68,11 @@ The original result-producing and plotting scripts are published under [`scripts
 
 The reconstructed final BayPass 3.1 analysis used the full common panel of approximately 25.15 million SNPs across eight populations, followed by C2 testing and a 50,000-SNP pseudo-observed-data calibration. See [`docs/baypass-workflow.md`](docs/baypass-workflow.md).
 
+PCAngsd selection, the three-run BayPass analysis, candidate-region rules, the 28-SNP method intersection, and functional annotation are summarized in [`docs/selection-workflow.md`](docs/selection-workflow.md).
+
 ## Reference genome
 
-Reads were aligned to the *Salmo trutta* fSalTru1.1 reference assembly. The sanitized configurations use the placeholder `Salmo_trutta.fSalTru1.1.fa`; the reference sequence itself is not stored in this repository.
+Reads were aligned to the *Salmo trutta* fSalTru1.2 reference assembly (`GCA_901001165.2`). Functional annotation of candidate loci was subsequently performed against the *Salmo trutta* 1.1 annotation in BioMart, as reported in the dissertation. Reference sequences are not stored in this repository.
 
 ## Repository layout
 
