@@ -70,6 +70,38 @@ The reconstructed final BayPass 3.1 analysis used the full common panel of appro
 
 PCAngsd selection, the three-run BayPass analysis, candidate-region rules, the 28-SNP method intersection, and functional annotation are summarized in [`docs/selection-workflow.md`](docs/selection-workflow.md).
 
+The reconstructed commands linking these stages, together with warnings about
+older exploratory variants recovered from the work diary and analysis chats,
+are recorded in [`docs/reconstructed-analysis-steps.md`](docs/reconstructed-analysis-steps.md).
+
+## Example outputs
+
+The following publication-style examples are reproduced from the dissertation.
+They illustrate the expected outputs without distributing genomic data or
+sample-level metadata.
+
+### Parallel selection signal across four systems
+
+![PCAngsd Fisher-combined Manhattan plot](docs/images/pcangsd-fisher-manhattan.png)
+
+The upper 0.1% of the Fisher-combined PCAngsd distribution contained 1,836 SNPs
+shared across the four population-pair analyses.
+
+### Eight strongest BayPass candidate regions
+
+![Zoomed BayPass candidate regions with BioMart gene tracks](docs/images/baypass-eight-candidate-regions.png)
+
+Regional C2 signals are shown together with POD thresholds and BioMart gene
+tracks for the eight regions containing more than 50 strongly supported SNPs.
+
+<p align="center">
+  <img src="docs/images/pcangsd-baypass-overlap.png" alt="Overlap between BayPass and PCAngsd candidate SNPs" width="48%">
+  <img src="docs/images/pcangsd-concordance.png" alt="PCAngsd concordance among four systems" width="48%">
+</p>
+
+The two selection approaches shared 28 candidate SNPs. Within the PCAngsd
+Fisher tail, 57 SNPs passed the concordance criterion in all four systems.
+
 ## Reference genome
 
 Reads were aligned to the *Salmo trutta* fSalTru1.2 reference assembly (`GCA_901001165.2`). Functional annotation of candidate loci was subsequently performed against the *Salmo trutta* 1.1 annotation in BioMart, as reported in the dissertation. Reference sequences are not stored in this repository.
