@@ -66,7 +66,9 @@ Code not supplied by the upstream workflows belongs under [`scripts/`](scripts/)
 - construction of BayPass count, coordinate, and ecotype-contrast files;
 - empirical BayPass C2 thresholds from pseudo-observed data.
 
-Additional result-producing R scripts from the private server export are being reviewed and parameterized. The original work diary and server paths are not part of this repository.
+The original result-producing and plotting scripts are published under [`scripts/plotting/`](scripts/plotting/). They are retained as analysis provenance and may contain original server paths, fixed input/output names, population labels, manual thresholds, and exploratory code. They are not a turnkey workflow: users should inspect and adapt these settings before running them. Curated command-line utilities are stored directly under [`scripts/`](scripts/).
+
+`scripts/plotting/baypass_utils.R` is intentionally not included because it is distributed with BayPass rather than authored in this study. Obtain the matching utility file from the BayPass 3.1 distribution when reproducing POD simulation.
 
 The reconstructed final BayPass 3.1 analysis used the full common panel of approximately 25.15 million SNPs across eight populations, followed by C2 testing and a 50,000-SNP pseudo-observed-data calibration. See [`docs/baypass-workflow.md`](docs/baypass-workflow.md).
 
@@ -78,8 +80,8 @@ Reads were aligned to the *Salmo trutta* fSalTru1.1 reference assembly. The sani
 
 ```text
 config/           Sanitized configurations used with grenepipe and loco-pipe
-docs/             Detailed methods, curation decisions and privacy checklist
-scripts/          Original downstream analysis and plotting scripts
+docs/             Analysis methods and workflow documentation
+scripts/          Curated utilities and original plotting scripts
 environment.yaml Dependencies for the custom scripts
 ```
 
@@ -94,8 +96,8 @@ environment.yaml Dependencies for the custom scripts
 
 ## Data and privacy policy
 
-Do not commit FASTQ, BAM/CRAM, VCF/BCF, BEAGLE, MAF, SFS, sample sheets, BAM lists, reference files, credentials, server paths, or generated results. See [`docs/privacy-and-release-checklist.md`](docs/privacy-and-release-checklist.md) before every release.
+Raw or processed genomic data, private sample sheets, BAM lists, reference files, credentials, and generated results are not distributed. Some original plotting scripts retain historical server paths solely to document how the analyses were run; those paths do not provide access to the underlying data.
 
 ## Status
 
-The upstream workflow versions and sanitized analysis configurations are documented. Curation of original downstream plotting and candidate-locus scripts is ongoing.
+The upstream workflow versions, sanitized configurations, curated downstream utilities, and original plotting scripts are documented.
