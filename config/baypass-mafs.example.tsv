@@ -1,0 +1,5 @@
+population_id	ecotype	mafs_file
+POPULATION_01_LAKE	lake	/restricted/path/population_01_lake.mafs.gz
+POPULATION_01_STREAM	stream	/restricted/path/population_01_stream.mafs.gz
+POPULATION_02_LAKE	lake	/restricted/path/population_02_lake.mafs.gz
+POPULATION_02_STREAM	stream	/restricted/path/population_02_stream.mafs.gz

@@ -26,6 +26,14 @@ logs/
 benchmarks/
 .snakemake/
 
+# Uncurated research notes and exports
+notion-export/
+work-diary/
+Work diary/
+server-scripts/
+Server scripts/
+*.notion.zip
+
 # Local configuration and secrets
 config/config.yaml
 config/samples.tsv
@@ -33,6 +41,8 @@ config/samples.tsv
 *.pem
 *.key
 secrets.*
+*.Rhistory
+*.RData
 
 # Editors and operating systems
 .DS_Store
@@ -40,4 +50,3 @@ Thumbs.db
 .idea/
 .vscode/
 *~
-

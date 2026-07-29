@@ -1,6 +1,6 @@
 # Analysis plan
 
-This document maps the doctoral research methodology to reproducible workflow modules. Exact parameters belong in version-controlled configuration files; private sample identifiers and paths belong in ignored local files.
+This document maps the doctoral research methodology to reproducible workflow modules. Exact upstream parameters are preserved in sanitized configuration files; private sample identifiers and paths remain outside the repository.
 
 ## 1. Data receipt and integrity
 
@@ -17,11 +17,12 @@ This document maps the doctoral research methodology to reproducible workflow mo
 
 ## 3. Alignment and BAM processing
 
-- Align paired-end reads to *Salmo trutta* fSalTru1.2 (GCA_901001165.2) with BWA.
+- Align paired-end reads to the *Salmo trutta* fSalTru1.1 reference assembly with BWA.
 - Coordinate-sort alignments and convert to BAM.
 - Mark PCR duplicates with Picard and re-index with SAMtools.
 - Retain alignments with MAPQ >= 1 in the archival processed BAM used as input for lcWGS analyses.
 - Assess mapping quality and coverage with Qualimap and MultiQC.
+
 
 ## 4. Genotype-likelihood framework
 
@@ -54,7 +55,7 @@ Planned modules:
 8. Local PCA with lostruct using SNP-count windows, followed by MDS and outlier detection.
 9. Complementary selection scans:
    - PCAngsd selection/LRT and SNP-weight evidence;
-   - BayPass core/C2 models, replicate runs, and pseudo-observed-data calibration.
+   - BayPass C2 analysis of the full common SNP panel and pseudo-observed-data calibration.
 10. Intersection of supported candidate SNPs, clustering of nearby hits into candidate regions, and comparison with FST and local-structure evidence.
 11. Functional annotation and enrichment using documented reference releases and reproducible identifier mappings.
 
@@ -67,3 +68,17 @@ Planned modules:
 - Web-tool steps must record input file construction, database/release date, parameters, and exported output format.
 - Synthetic or public miniature inputs should be used for automated tests.
 
+## 7. Workflow provenance and implementation notes
+
+Read processing used grenepipe `v0.15.0` at commit `53912b0749f90c7c29ecde2855657318e1269020`. Population-genomic analysis used loco-pipe commit `fcef965951f29afd7f4420312d7dc88f706b6f12`, described by Git as `v0.1.0-62-gfcef965`.
+
+loco-pipe was run once on all four population pairs together and once for each pair separately. The all-population configuration, the shared standard pairwise configuration, and the distinct Bled pairwise configuration are stored under `config/`.
+
+The private work diary documents repeated exploratory runs and debugging. Only reusable, parameterized logic is promoted to this repository. Current curated utilities include:
+
+- `scripts/pcangsd_window_scan.R` for fixed-width aggregation of mapped PCAngsd selection p-values;
+- `scripts/prepare_baypass_counts.R` for consistent population ordering, shared-coordinate matching, count-matrix preparation, map output, and the lake-versus-stream contrast;
+- `scripts/simulate_baypass_pod.R` for reproducing the final 50,000-SNP pseudo-observed dataset from the real-data covariance and beta parameters;
+- `scripts/baypass_pod_thresholds.R` for empirical C2 thresholds from pseudo-observed data.
+
+BayPass count preparation reconstructs allele counts by rounding `knownEM * 2*nInd`. This is an approximation inherited from the recorded analysis and must be disclosed. Direct allele counts should replace it if a validated ANGSD output provides them.

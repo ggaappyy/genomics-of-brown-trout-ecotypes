@@ -1,66 +1,101 @@
 # Genomics of brown trout ecotypes
 
-Reproducible workflow for low-coverage whole-genome sequencing (lcWGS) analyses of brown trout (*Salmo trutta*) ecotypes.
+Reproducible computational workflow for a low-coverage whole-genome sequencing (lcWGS) study of lake and stream ecotypes of brown trout (*Salmo trutta*).
 
-This repository documents the computational procedure used to move from raw paired-end reads to quality-controlled alignments and downstream population-genomic analyses. It contains workflow code, configuration templates, environment definitions, and documentation only. Raw or processed biological data are intentionally excluded.
+This repository contains analysis configurations, original downstream scripts, and methodological documentation. Raw reads, alignments, genotype-likelihood files, sample-level metadata, and analysis results are not distributed here.
 
-## Scope
+## Workflow overview
 
-The analysis has two main layers:
+```text
+Paired-end FASTQ
+  -> grenepipe: read QC, alignment, duplicate marking and BAM processing
+  -> loco-pipe: genotype likelihoods and population-genomic analyses
+  -> custom analyses: PCAngsd selection, BayPass, candidate regions and plotting
+```
 
-1. **Read processing and alignment** — checksum verification, FastQC/MultiQC, optional adapter and quality trimming, alignment to the *Salmo trutta* fSalTru1.2 reference genome, duplicate marking, alignment filtering, indexing, and Qualimap QC.
-2. **lcWGS population genomics** — genotype-likelihood analyses with ANGSD and related tools, including SNP identification, heterozygosity, PCA, ancestry modelling, FST, nucleotide diversity, Tajima's D, local PCA, and complementary selection scans.
+The upstream workflows are referenced rather than copied into this repository.
 
-Core QC, alignment, duplicate-marking, filtering, indexing, and reporting steps are represented by the Snakemake scaffold. Checksum verification, conditional trimming, and the downstream population-genomic modules are documented but still need to be connected as the original server-side scripts are imported and reviewed.
+## Upstream workflows and exact versions
+
+### 1. Read processing with grenepipe
+
+[grenepipe](https://github.com/moiexpositoalonsolab/grenepipe) was used at:
+
+- version: `v0.15.0`
+- commit: [`53912b0749f90c7c29ecde2855657318e1269020`](https://github.com/moiexpositoalonsolab/grenepipe/tree/53912b0749f90c7c29ecde2855657318e1269020)
+- study configuration: [`config/grenepipe.v0.15.0.yaml`](config/grenepipe.v0.15.0.yaml)
+
+The published configuration is the configuration used for the analysis, with private absolute paths replaced by explicit placeholders. The private sample sheet and FASTQ paths are not included.
+
+### 2. Population genomics with loco-pipe
+
+[loco-pipe](https://github.com/sudmantlab/loco-pipe) was used at:
+
+- nearest tag and revision: `v0.1.0-62-gfcef965`
+- commit: [`fcef965951f29afd7f4420312d7dc88f706b6f12`](https://github.com/sudmantlab/loco-pipe/tree/fcef965951f29afd7f4420312d7dc88f706b6f12)
+
+loco-pipe was run five times:
+
+| Run scope | Ecotype comparison | Published configuration |
+|---|---|---|
+| All samples | Four lake-stream population pairs together | [`loco-pipe.all-populations.yaml`](config/loco-pipe.all-populations.yaml) |
+| Population pair | Bohinj lake vs Ribnica stream | [`loco-pipe.population-pair.yaml`](config/loco-pipe.population-pair.yaml) |
+| Population pair | Swedish lake vs stream populations | [`loco-pipe.population-pair.yaml`](config/loco-pipe.population-pair.yaml) |
+| Population pair | Swiss lake vs stream populations | [`loco-pipe.population-pair.yaml`](config/loco-pipe.population-pair.yaml) |
+| Population pair | Bled lake vs stream populations | [`loco-pipe.bled-pair.yaml`](config/loco-pipe.bled-pair.yaml) |
+
+The Bohinj/Ribnica, Swedish, and Swiss pairwise runs used the same analytical settings and therefore share one published configuration. The Bled run is retained separately because its lostruct settings differed. Project directories, reference paths, and upstream script paths have been replaced by placeholders; sample tables and BAM lists remain private.
+
+## Main configuration differences
+
+The all-sample run grouped plots by population and tested Ohana values up to `K = 8`. Pairwise runs grouped samples by ecotype and tested up to `K = 4`.
+
+| Configuration | SNPs per lostruct window | Selected local PC |
+|---|---:|---:|
+| All populations | 1,000 | 2 |
+| Standard population pair | 1,000 | 2 |
+| Bled population pair | 100 | 3 |
+
+All other settings can be inspected directly in the version-controlled YAML files.
+
+## Custom downstream analyses
+
+Code not supplied by the upstream workflows belongs under [`scripts/`](scripts/). The first curated utilities cover:
+
+- PCAngsd selection-signal aggregation in genomic windows;
+- construction of BayPass count, coordinate, and ecotype-contrast files;
+- empirical BayPass C2 thresholds from pseudo-observed data.
+
+Additional result-producing R scripts from the private server export are being reviewed and parameterized. The original work diary and server paths are not part of this repository.
+
+The reconstructed final BayPass 3.1 analysis used the full common panel of approximately 25.15 million SNPs across eight populations, followed by C2 testing and a 50,000-SNP pseudo-observed-data calibration. See [`docs/baypass-workflow.md`](docs/baypass-workflow.md).
+
+## Reference genome
+
+Reads were aligned to the *Salmo trutta* fSalTru1.1 reference assembly. The sanitized configurations use the placeholder `Salmo_trutta.fSalTru1.1.fa`; the reference sequence itself is not stored in this repository.
 
 ## Repository layout
 
 ```text
-config/                 Example configuration and sample sheet
-docs/                   Pipeline design, methods map, and migration checklist
-workflow/
-  Snakefile             Workflow entry point
-  envs/                 Reproducible Conda environments
-  rules/                Modular Snakemake rules
-  scripts/              Version-controlled analysis scripts
-profiles/slurm/         Portable SLURM profile template
-results/                Generated locally; ignored by Git
-logs/                   Generated locally; ignored by Git
+config/           Sanitized configurations used with grenepipe and loco-pipe
+docs/             Detailed methods, curation decisions and privacy checklist
+scripts/          Original downstream analysis and plotting scripts
+environment.yaml Dependencies for the custom scripts
 ```
 
-## Quick start
+## Reproduction
 
-1. Copy the example configuration files:
+1. Obtain the reference assembly and private sequencing data through the appropriate route.
+2. Check out the exact grenepipe commit and replace only the placeholder paths in `config/grenepipe.v0.15.0.yaml`.
+3. Run grenepipe following its upstream documentation to produce processed BAM files.
+4. Check out the exact loco-pipe commit and choose the configuration matching the intended analysis scope.
+5. Create private sample tables and BAM lists using the schemas documented by the upstream workflows.
+6. Run the custom scripts only after inspecting their command-line usage and assumptions.
 
-   ```bash
-   cp config/config.example.yaml config/config.yaml
-   cp config/samples.example.tsv config/samples.tsv
-   ```
+## Data and privacy policy
 
-2. Replace placeholder paths and sample identifiers. Keep paths to restricted data outside the repository.
-3. Perform a dry run:
-
-   ```bash
-   snakemake --snakefile workflow/Snakefile --configfile config/config.yaml --dry-run
-   ```
-
-4. Run locally with Conda environments:
-
-   ```bash
-   snakemake --snakefile workflow/Snakefile --configfile config/config.yaml \
-     --use-conda --cores 8 --rerun-incomplete --printshellcmds
-   ```
-
-For a cluster deployment, adapt the SLURM profile under `profiles/slurm/` to the server's scheduler and module policy.
-
-## Data policy
-
-Do not commit FASTQ, SAM/BAM/CRAM, VCF/BCF, BEAGLE, reference-genome files, sample metadata, credentials, checksums tied to private filenames, or analysis results. Before each push, follow [docs/privacy-and-release-checklist.md](docs/privacy-and-release-checklist.md).
-
-## Workflow provenance
-
-The workflow design follows the doctoral research methodology and builds on modified GRENEPIPE and LOCO-PIPE concepts. External workflows and software must be cited and licensed according to their upstream projects when their code is imported. This repository should describe precisely which parts are original, adapted, or called as external dependencies.
+Do not commit FASTQ, BAM/CRAM, VCF/BCF, BEAGLE, MAF, SFS, sample sheets, BAM lists, reference files, credentials, server paths, or generated results. See [`docs/privacy-and-release-checklist.md`](docs/privacy-and-release-checklist.md) before every release.
 
 ## Status
 
-This is an initial, data-free scaffold. Server-side scripts still need to be inventoried, sanitized, mapped to workflow stages, and tested on synthetic or openly shareable miniature inputs.
+The upstream workflow versions and sanitized analysis configurations are documented. Curation of original downstream plotting and candidate-locus scripts is ongoing.

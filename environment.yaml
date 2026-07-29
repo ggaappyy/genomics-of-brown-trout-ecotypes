@@ -1,0 +1,13 @@
+name: trout-population-genomics
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - angsd
+  - bedtools
+  - pcangsd
+  - r-base
+  - r-data.table
+  - r-ggplot2
+

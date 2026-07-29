@@ -1,0 +1,5 @@
+population_id	ecotype	bam_list	batch	include
+POPULATION_01_LAKE	lake	/restricted/path/population_01_lake.bamlist	BATCH_01	true
+POPULATION_01_STREAM	stream	/restricted/path/population_01_stream.bamlist	BATCH_01	true
+POPULATION_02_LAKE	lake	/restricted/path/population_02_lake.bamlist	BATCH_02	true
+POPULATION_02_STREAM	stream	/restricted/path/population_02_stream.bamlist	BATCH_02	true
