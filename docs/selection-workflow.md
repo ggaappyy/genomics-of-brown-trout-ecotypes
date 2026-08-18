@@ -22,11 +22,24 @@ An exploratory complementary analysis aggregated the selection signal in 50-kb s
 
 The BayPass analysis used 25,145,915 SNPs across eight populations. The core model estimated the population covariance matrix (Omega) and XtX; the C2 contrast tested the replicated lake-versus-stream effect. Three runs with independent seeds were used to assess robustness. A 50,000-SNP pseudo-observed dataset provided empirical C2 thresholds.
 
-The 99.9% POD threshold identified 34,150 SNPs. The stricter 99.99% threshold identified 3,924 SNPs. SNPs exceeding the stricter threshold were clustered when separated by less than 100 kb. Clusters containing at least 15 SNPs were retained, yielding 49 candidate regions. The eight regions containing more than 50 supported SNPs were selected for detailed regional plots.
+The 99.9% POD threshold identified 34,150 SNPs. After correcting the
+header-aware marker-to-map join, the stricter 99.99% threshold contained 3,923
+mapped SNPs. SNPs exceeding the stricter threshold were clustered when
+separated by less than 100 kb. There are 50 clusters with at least 15 markers
+and 49 clusters with **more than** 15 markers; the latter rule defines the
+historical 49-region set. The eight regions containing at least 50 supported
+SNPs were selected for detailed regional plots. See
+[`candidate-snp-validation.md`](candidate-snp-validation.md) for the coordinate
+audit and SNP-centred follow-up.
 
 ## Intersection
 
-The top 0.1% PCAngsd Fisher candidates were intersected with BayPass SNPs passing the 99.9% POD threshold by chromosome and position. The overlap contained 28 SNPs. Merging overlapping candidates separated by less than 100 kb yielded 26 regions.
+The historical top 0.1% PCAngsd Fisher candidates were intersected with BayPass
+SNPs passing the 99.9% POD threshold by chromosome and position. That workflow
+reported 28 SNPs and 26 merged regions. Any regenerated cross-method
+intersection must use the corrected, header-aware BayPass marker coordinates;
+the historical count is retained here as provenance rather than reused as a
+validation of the corrected SNP set.
 
 Shared SNPs were ranked by the sum of the PCAngsd Fisher score and the BayPass `-log10(p)` score. This combined score reproduces the ranking used in the dissertation; it should be interpreted as a descriptive prioritisation score rather than as a calibrated probability.
 

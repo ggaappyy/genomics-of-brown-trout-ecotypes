@@ -68,7 +68,11 @@ The original result-producing and plotting scripts are published under [`scripts
 
 The reconstructed final BayPass 3.1 analysis used the full common panel of approximately 25.15 million SNPs across eight populations, followed by C2 testing and a 50,000-SNP pseudo-observed-data calibration. See [`docs/baypass-workflow.md`](docs/baypass-workflow.md).
 
-PCAngsd selection, the three-run BayPass analysis, candidate-region rules, the 28-SNP method intersection, and functional annotation are summarized in [`docs/selection-workflow.md`](docs/selection-workflow.md).
+PCAngsd selection, the three-run BayPass analysis, historical candidate-region
+rules, and functional annotation are summarized in
+[`docs/selection-workflow.md`](docs/selection-workflow.md). The corrected
+coordinate reconstruction and SNP-centred validation are documented separately
+in [`docs/candidate-snp-validation.md`](docs/candidate-snp-validation.md).
 
 The reconstructed commands linking these stages, together with warnings about
 older exploratory variants recovered from the work diary and analysis chats,
@@ -92,15 +96,33 @@ shared across the four population-pair analyses.
 ![Zoomed BayPass candidate regions with BioMart gene tracks](docs/images/baypass-eight-candidate-regions.png)
 
 Regional C2 signals are shown together with POD thresholds and BioMart gene
-tracks for the eight regions containing more than 50 strongly supported SNPs.
+tracks for the eight corrected regions containing at least 50 strongly
+supported SNPs.
 
 <p align="center">
   <img src="docs/images/pcangsd-baypass-overlap.png" alt="Overlap between BayPass and PCAngsd candidate SNPs" width="48%">
   <img src="docs/images/pcangsd-concordance.png" alt="PCAngsd concordance among four systems" width="48%">
 </p>
 
-The two selection approaches shared 28 candidate SNPs. Within the PCAngsd
-Fisher tail, 57 SNPs passed the concordance criterion in all four systems.
+The displayed 28-SNP method intersection is a historical output generated
+before the BayPass coordinate correction. It is retained as provenance and
+must be regenerated from corrected coordinates before biological reuse. Within
+the PCAngsd Fisher tail, 57 SNPs passed the concordance criterion in all four
+systems.
+
+### Replicated candidate SNPs and multi-marker loci
+
+The corrected strict-POD set contains 3,923 BayPass markers. After complete
+eight-population QC, 1,048 markers showed the same signed lake-stream
+frequency shift in all four systems, and 143 retained a minimum absolute
+frequency difference of 0.25. Six exploratory multi-marker loci contained 106
+of those 143 stringent markers.
+
+![Allele-score distributions at five additional priority loci](docs/images/candidate-validation/priority-loci-allele-score.png)
+
+See the [candidate-SNP validation report](docs/candidate-snp-validation.md) for
+the full filtering logic, depth and allele-balance checks, gene annotation, and
+interpretive limitations.
 
 ## Reference genome
 
@@ -112,6 +134,7 @@ Reads were aligned to the *Salmo trutta* fSalTru1.2 reference assembly (`GCA_901
 config/           Sanitized configurations used with grenepipe and loco-pipe
 docs/             Analysis methods and workflow documentation
 scripts/          Curated utilities and original plotting scripts
+  candidate_validation/  Corrected BayPass SNP/locus follow-up workflow
 environment.yaml Dependencies for the custom scripts
 ```
 
@@ -130,4 +153,6 @@ Raw or processed genomic data, private sample sheets, BAM lists, reference files
 
 ## Status
 
-The upstream workflow versions, sanitized configurations, curated downstream utilities, and original plotting scripts are documented.
+The upstream workflow versions, sanitized configurations, corrected BayPass
+coordinates, candidate-SNP follow-up, curated downstream utilities, and
+original plotting scripts are documented.

@@ -90,6 +90,17 @@ Reproduction must recalculate the numerical thresholds from its POD output rathe
 
 ## 6. Candidate regions and figures
 
-Real-data C2 values were compared with the empirical POD distribution. SNPs exceeding the 99.99% threshold were clustered when separated by less than 100 kb. Regions containing at least 15 such SNPs were retained, yielding 49 candidate regions. The eight regions with more than 50 strongly supported SNPs were selected for detailed plots and gene annotation.
+Real-data C2 values were compared with the empirical POD distribution. The
+corrected header-aware map join contains 3,923 SNPs exceeding the 99.99%
+threshold. Hits were clustered when separated by less than 100 kb. There are 50
+clusters with at least 15 hits and 49 with more than 15 hits; the latter is the
+rule behind the historical 49-region label. The eight regions with at least 50
+strongly supported SNPs were selected for detailed plots and gene annotation.
+
+The correction does not alter C2 or the POD threshold. It repairs the genomic
+coordinate assigned to each marker and therefore requires regeneration of
+clusters, gene annotations and coordinate-based intersections. The audit and
+downstream validation are documented in
+[`candidate-snp-validation.md`](candidate-snp-validation.md).
 
 The candidate-region filter and the selection of the eight strongest regions are implemented in the version-controlled plotting scripts.

@@ -5,8 +5,10 @@ channels:
   - defaults
 dependencies:
   - angsd
+  - bcftools
   - bedtools
   - pcangsd
+  - samtools
   - r-base
   - r-data.table
   - r-dplyr
