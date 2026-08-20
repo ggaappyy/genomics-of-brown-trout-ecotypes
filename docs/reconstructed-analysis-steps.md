@@ -58,8 +58,12 @@ Rscript scripts/merge_shared_regions.R shared_ranked_snps_0p1pct_999.tsv \
   shared_regions_100kb.tsv 100000 shared_ranked_with_region.tsv
 ```
 
-Validation targets are 28 shared SNPs and 26 regions. The Notion result with 11
-intersecting 100-kb windows belongs to an older window-based analysis.
+The historical workflow reported 28 shared SNPs and 26 regions. Because a later
+audit found a one-row marker-coordinate shift in the BayPass post-processing,
+these values are retained as historical provenance. A new cross-method
+intersection must be regenerated from the corrected BayPass hit table before it
+is treated as a result. The Notion result with 11 intersecting 100-kb windows
+belongs to an older window-based analysis.
 
 ## OHANA model choice
 
